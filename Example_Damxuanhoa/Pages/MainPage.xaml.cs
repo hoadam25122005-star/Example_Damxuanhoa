@@ -40,7 +40,20 @@ namespace Example_Damxuanhoa.Pages
                 "Yes",
                 "No"))
             {
-                // TODO: dial the phone
+                try
+                {
+                    if (PhoneDialer.Default.IsSupported && !string.IsNullOrWhiteSpace(translatedNumber))
+                        PhoneDialer.Default.Open(translatedNumber);
+                }
+                catch (ArgumentNullException)
+                {
+                    await DisplayAlertAsync("Unable to dial", "Phone number was not valid.", "OK");
+                }
+                catch (Exception)
+                {
+                    // Other error has occurred.
+                    await DisplayAlertAsync("Unable to dial", "Phone dialing failed.", "OK");
+                }
             }
         }
     }
