@@ -9,14 +9,28 @@ namespace Example_Damxuanhoa.Pages
 {
     public partial class MainPage : ContentPage
     {
-        public MainPage(MainPageModel model)
+        public MainPage()
         {
             InitializeComponent();
-            BindingContext = model;
-#if WINDOWS
-    		ProjectsCollectionView.Behaviors.Add(new SingleSelectionKeyboardGuardBehavior());
-    		TasksCollectionView.Behaviors.Add(new SingleSelectionKeyboardGuardBehavior());
-#endif
+        }
+
+        string? translatedNumber;
+
+        private void OnTranslate(object sender, EventArgs e)
+        {
+            string enteredNumber = PhoneNumberText.Text;
+            translatedNumber = PhonewordTranslator.ToNumber(enteredNumber);
+
+            if (!string.IsNullOrEmpty(translatedNumber))
+            {
+                CallButton.IsEnabled = true;
+                CallButton.Text = "Call " + translatedNumber;
+            }
+            else
+            {
+                CallButton.IsEnabled = false;
+                CallButton.Text = "Call";
+            }
         }
     }
 }
