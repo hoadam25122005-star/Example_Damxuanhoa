@@ -32,5 +32,16 @@ namespace Example_Damxuanhoa.Pages
                 CallButton.Text = "Call";
             }
         }
+        private async void OnCall(object sender, EventArgs e)
+        {
+            if (await this.DisplayAlertAsync(
+                "Dial a Number",
+                "Would you like to call " + translatedNumber + "?",
+                "Yes",
+                "No"))
+            {
+                // TODO: dial the phone
+            }
+        }
     }
 }
